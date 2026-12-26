@@ -1,0 +1,80 @@
+[
+ {
+  "number": 1,
+  "latin": "Al-Fatihah",
+  "ayat": [
+   {
+    "n": 1,
+    "text": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+    "latin": "Bismillāhir-raḥmānir-raḥīm(i).",
+    "translation": "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."
+   },
+   {
+    "n": 2,
+    "text": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ",
+    "latin": "Al-ḥamdu lillāhi rabbil-‘ālamīn(a).",
+    "translation": "Segala puji bagi Allah, Tuhan semesta alam"
+   },
+   {
+    "n": 3,
+    "text": "الرَّحْمٰنِ الرَّحِيْمِۙ",
+    "latin": "Ar-raḥmānir-raḥīm(i).",
+    "translation": "Yang Maha Pengasih lagi Maha Penyayang,"
+   },
+   {
+    "n": 4,
+    "text": "مٰلِكِ يَوْمِ الدِّيْنِۗ",
+    "latin": "Māliki yaumid-dīn(i).",
+    "translation": "Pemilik hari Pembalasan."
+   },
+   {
+    "n": 5,
+    "text": "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ",
+    "latin": "Iyyāka na‘budu wa iyyāka nasta‘īn(u),",
+    "translation": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan."
+   },
+   {
+    "n": 6,
+    "text": "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ",
+    "latin": "Ihdinaṣ-ṣirāṭal-mustaqīm(a).",
+    "translation": "Bimbinglah kami ke jalan yang lurus,"
+   },
+   {
+    "n": 7,
+    "text": "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ࣖ",
+    "latin": "Ṣirāṭal-lażīna an‘amta ‘alaihim, gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn(a).",
+    "translation": "(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat."
+   }
+  ]
+ },
+ {
+  "number": 112,
+  "latin": "Al-Ikhlas",
+  "ayat": [
+   {
+    "n": 1,
+    "text": "قُلْ هُوَ اللّٰهُ اَحَدٌۚ",
+    "latin": "Qul huwallāhu aḥad(un).",
+    "translation": "Katakanlah (Nabi Muhammad), “Dialah Allah Yang Maha Esa."
+   },
+   {
+    "n": 2,
+    "text": "اَللّٰهُ الصَّمَدُۚ",
+    "latin": "Allāhuṣ-ṣamad(u).",
+    "translation": "Allah tempat meminta segala sesuatu."
+   },
+   {
+    "n": 3,
+    "text": "لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ",
+    "latin": "Lam yalid wa lam yūlad.",
+    "translation": "Dia tidak beranak dan tidak pula diperanakkan"
+   },
+   {
+    "n": 4,
+    "text": "وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ࣖ",
+    "latin": "Wa lam yakul lahū kufuwan aḥad(un).",
+    "translation": "serta tidak ada sesuatu pun yang setara dengan-Nya.”"
+   }
+  ]
+ }
+]

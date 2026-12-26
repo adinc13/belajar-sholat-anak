@@ -147,3 +147,23 @@
   border-radius: 999px; background: var(--gold-soft); color: #8A6A22;
   font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
 }
+
+/* ---------- sholat: video + explanation ---------- */
+.video-wrap { position: sticky; top: env(safe-area-inset-top); z-index: 5; background: var(--paper); padding-bottom: 10px; }
+.video-panel { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
+.video-panel.hidden { filter: blur(14px); cursor: pointer; }
+.video-panel video, .step-video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+.video-actions { display: flex; gap: 10px; margin-top: 10px; }
+.video-actions .btn { flex: 1; }
+.how { margin: 6px 0 14px; padding: 12px 14px; background: var(--gold-soft); border: 1px solid #F0DDB0; border-radius: var(--radius); }
+.how h2, .panel-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8A6A22; }
+.panel-title { color: var(--muted); }
+.how ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; }
+.group { display: grid; gap: 10px; }
+.group + .group { margin-top: 10px; }
+.group-title { margin: 6px 4px 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.line-id { display: inline-flex; align-items: center; gap: 8px; }
+.line-label { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+.note { margin: 8px 0 0; padding: 6px 10px; border-radius: 10px; background: var(--gold-soft); font-size: 13px; color: #8A6A22; }
+/* step names in Arabic are long: shown on the step page only */
+.surah-row .arabic-name { display: none; }

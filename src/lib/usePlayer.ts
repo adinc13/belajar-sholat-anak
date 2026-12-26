@@ -4,7 +4,7 @@ import { buildPlaylist, buildQueue, type Mode, type QueueItem, type Surah } from
 export type Status = 'stopped' | 'playing' | 'paused' | 'turn'
 
 /**
- * One <audio> for the whole app. Plays a queue of time ranges from the surah mp3,
+ * One media element for the whole app. Plays a queue of time ranges from the surah mp3,
  * optionally looping, with an optional silent "your turn" gap after each range.
  *
  * Phones: range ends are checked on every animation frame (precise, screen on) and on the
@@ -12,7 +12,16 @@ export type Status = 'stopped' | 'playing' | 'paused' | 'turn'
  * is kept awake while playing so loops and "your turn" gaps keep going.
  */
 export function usePlayer() {
-  const [audio] = useState(() => new Audio())
+  // One <video> for the whole app (named audio to keep the shared player code unchanged).
+  // The step page mounts it into its video panel.
+  const [audio] = useState(() => {
+    const v = document.createElement('video')
+    v.playsInline = true
+    v.setAttribute('playsinline', '')
+    v.preload = 'auto'
+    v.className = 'step-video'
+    return v
+  })
   const [surah, setSurah] = useState<Surah | null>(null)
   const [mode, setMode] = useState<Mode | null>(null)
   const [item, setItem] = useState<QueueItem | null>(null)
@@ -268,7 +277,7 @@ export function usePlayer() {
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { surah, mode, item, status, time, loop, rate, turn, short, load, play, playAll, pause, resume, stop, justStarted, setLoop, setRate, setTurn, setShort }
+  return { media: audio, surah, mode, item, status, time, loop, rate, turn, short, load, play, playAll, pause, resume, stop, justStarted, setLoop, setRate, setTurn, setShort }
 }
 
 export type Player = ReturnType<typeof usePlayer>

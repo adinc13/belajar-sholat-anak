@@ -1,0 +1,207 @@
+{
+  "_note": "Arabic and translations transcribed from the text shown in the video (lafaz follows the video). Latin in Kemenag transliteration style. Al-Fatihah and Al-Ikhlas come from the verified Kemenag data of the Hafalan app (filled in by scripts/build-steps.mjs). Times are added by scripts/build-steps.mjs.",
+  "steps": [
+    {
+      "id": "niat",
+      "name": "Niat",
+      "arabic": "النية",
+      "explanation": [
+        "Sholat memakai pakaian yang bersih dan suci.",
+        "Sholat harus menghadap kiblat.",
+        "Niat sholat bisa dibaca dalam hati atau diucapkan dengan pelan."
+      ],
+      "groups": [
+        { "lines": [
+          { "label": "Subuh", "arabic": "أُصَلِّيْ فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى", "latin": "Uṣallī farḍaṣ-ṣubḥi rak'ataini mustaqbilal-qiblati adā'an lillāhi ta'ālā.", "translation": "Aku niat melakukan sholat fardu subuh 2 rakaat, menghadap qiblat, karena Allah ta'ala." },
+          { "label": "Zhuhur", "arabic": "أُصَلِّيْ فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى", "latin": "Uṣallī farḍaẓ-ẓuhri arba'a raka'ātim mustaqbilal-qiblati adā'an lillāhi ta'ālā.", "translation": "Aku niat melakukan sholat fardu zhuhur 4 rakaat, menghadap qiblat, karena Allah ta'ala." },
+          { "label": "Ashar", "arabic": "أُصَلِّيْ فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى", "latin": "Uṣallī farḍal-'aṣri arba'a raka'ātim mustaqbilal-qiblati adā'an lillāhi ta'ālā.", "translation": "Aku niat melakukan sholat fardu ashar 4 rakaat, menghadap qiblat, karena Allah ta'ala." },
+          { "label": "Maghrib", "arabic": "أُصَلِّيْ فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى", "latin": "Uṣallī farḍal-magribi ṡalāṡa raka'ātim mustaqbilal-qiblati adā'an lillāhi ta'ālā.", "translation": "Aku niat melakukan sholat fardu maghrib 3 rakaat, menghadap qiblat, karena Allah ta'ala." },
+          { "label": "Isya", "arabic": "أُصَلِّيْ فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى", "latin": "Uṣallī farḍal-'isyā'i arba'a raka'ātim mustaqbilal-qiblati adā'an lillāhi ta'ālā.", "translation": "Aku niat melakukan sholat fardu isya 4 rakaat, menghadap qiblat, karena Allah ta'ala." }
+        ] }
+      ]
+    },
+    {
+      "id": "takbir",
+      "name": "Takbiratul Ihram",
+      "arabic": "تكبيرة الإحرام",
+      "explanation": ["Angkat kedua tangan sambil membaca Allāhu akbar.", "Lalu bersedekap (kedua tangan dilipat di depan badan), seperti pada video."],
+      "groups": [
+        { "lines": [
+          { "arabic": "اللّٰهُ أَكْبَرُ", "latin": "Allāhu akbar.", "translation": "Allah Maha Besar." }
+        ] }
+      ]
+    },
+    {
+      "id": "iftitah",
+      "name": "Doa Iftitah",
+      "arabic": "دعاء الاستفتاح",
+      "explanation": ["Dibaca sambil berdiri bersedekap, sesudah takbiratul ihram.", "Video menampilkan dua versi doa iftitah. Cukup pilih salah satu."],
+      "groups": [
+        { "title": "Versi 1", "lines": [
+          { "arabic": "اللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا", "latin": "Allāhu akbaru kabīrā, wal-ḥamdu lillāhi kaṡīrā, wa subḥānallāhi bukrataw wa aṣīlā.", "translation": "Allah Maha Besar dengan sebesar-besarnya, segala puji bagi Allah dengan pujian yang banyak. Maha Suci Allah pada waktu pagi dan petang." },
+          { "arabic": "إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوٰتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَا أَنَا مِنَ الْمُشْرِكِيْنَ", "latin": "Innī wajjahtu wajhiya lillażī faṭaras-samāwāti wal-arḍa ḥanīfam muslimaw wa mā ana minal-musyrikīn.", "translation": "Sesungguhnya aku hadapkan wajahku kepada Allah yang telah menciptakan langit dan bumi dalam keadaan tunduk, dan aku bukanlah dari golongan orang-orang musyrik." },
+          { "arabic": "إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ", "latin": "Inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-'ālamīn.", "translation": "Sesungguhnya shalatku, ibadahku, hidupku dan matiku hanya untuk Allah Tuhan semesta alam." },
+          { "arabic": "لَا شَرِيْكَ لَهُ وَبِذٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ", "latin": "Lā syarīka lahū wa biżālika umirtu wa ana minal-muslimīn.", "translation": "Tidak ada sekutu bagi-Nya. Dan dengan yang demikian itulah aku diperintahkan. Dan aku adalah orang yang berserah diri." }
+        ] },
+        { "title": "Versi 2", "lines": [
+          { "arabic": "اللّٰهُمَّ بَاعِدْ بَيْنِيْ وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ", "latin": "Allāhumma bā'id bainī wa baina khaṭāyāya kamā bā'adta bainal-masyriqi wal-magrib.", "translation": "Ya Allah, jauhkanlah antara aku dan kesalahanku sebagaimana Engkau telah menjauhkan antara timur dan barat." },
+          { "arabic": "اللّٰهُمَّ نَقِّنِيْ مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ", "latin": "Allāhumma naqqinī min khaṭāyāya kamā yunaqqaṡ-ṡaubul-abyaḍu minad-danas.", "translation": "Ya Allah, sucikanlah kesalahanku sebagaimana pakaian yang putih disucikan dari kotoran." },
+          { "arabic": "اللّٰهُمَّ اغْسِلْنِيْ مِنْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ", "latin": "Allāhummagsilnī min khaṭāyāya bil-mā'i waṡ-ṡalji wal-barad.", "translation": "Ya Allah, cucilah diriku dari kesalahanku dengan air, salju, dan air dingin." }
+        ] }
+      ]
+    },
+    {
+      "id": "fatihah",
+      "name": "Al-Fatihah",
+      "arabic": "الفاتحة",
+      "explanation": ["Sebelum Al-Fatihah, baca ta'awudz.", "Al-Fatihah dibaca di setiap rakaat."],
+      "groups": [
+        { "title": "Ta'awudz", "lines": [
+          { "arabic": "أَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ", "latin": "A'ūżu billāhi minasy-syaiṭānir-rajīm.", "translation": "Aku berlindung kepada Allah dari godaan setan yang terkutuk." }
+        ] },
+        { "title": "Al-Fatihah", "fromSurah": 1 }
+      ]
+    },
+    {
+      "id": "surat",
+      "name": "Surat Pendek",
+      "arabic": "الإخلاص",
+      "explanation": ["Sesudah Al-Fatihah, baca satu surat pendek. Di video contohnya Al-Ikhlas."],
+      "groups": [
+        { "title": "Al-Ikhlas", "fromSurah": 112 }
+      ]
+    },
+    {
+      "id": "rukuk",
+      "name": "Rukuk",
+      "arabic": "الركوع",
+      "explanation": ["Angkat tangan sambil membaca Allāhu akbar, lalu membungkuk.", "Tangan bertumpu di lutut dan luruskan punggung."],
+      "defaultRepeat": 3,
+      "groups": [
+        { "title": "Takbir", "lines": [
+          { "arabic": "اللّٰهُ أَكْبَرُ", "latin": "Allāhu akbar.", "translation": "Allah Maha Besar." }
+        ] },
+        { "title": "Bacaan rukuk (dibaca 3×)", "lines": [
+          { "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ", "latin": "Subḥāna rabbiyal-'aẓīmi wa biḥamdih.", "translation": "Maha Suci Tuhanku yang Maha Agung dan segala puji bagi-Nya." }
+        ] }
+      ]
+    },
+    {
+      "id": "itidal",
+      "name": "I'tidal",
+      "arabic": "الاعتدال",
+      "explanation": ["Bangun dari rukuk, berdiri tegak sambil mengangkat tangan."],
+      "groups": [
+        { "lines": [
+          { "arabic": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ", "latin": "Sami'allāhu liman ḥamidah.", "translation": "Allah Maha Mendengar orang yang memuji-Nya." },
+          { "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ", "latin": "Rabbanā wa lakal-ḥamd.", "translation": "Wahai Tuhan kami, bagi-Mu segala puji." },
+          { "arabic": "رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمٰوٰتِ وَالْأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ", "latin": "Rabbanā lakal-ḥamdu mil'as-samāwāti wal-arḍi wa mil'a mā syi'ta min syai'im ba'd.", "translation": "Wahai Tuhan kami, segala puji bagi-Mu sepenuh langit dan sepenuh bumi dan sepenuh apa-apa yang Engkau kehendaki setelah itu." }
+        ] }
+      ]
+    },
+    {
+      "id": "sujud",
+      "name": "Sujud",
+      "arabic": "السجود",
+      "explanation": ["Turun sujud sambil membaca Allāhu akbar.", "Kening/dahi, hidung, kedua telapak tangan, kedua lutut, dan jari kaki menempel di lantai."],
+      "defaultRepeat": 3,
+      "groups": [
+        { "title": "Takbir", "lines": [
+          { "arabic": "اللّٰهُ أَكْبَرُ", "latin": "Allāhu akbar.", "translation": "Allah Maha Besar." }
+        ] },
+        { "title": "Bacaan sujud (dibaca 3×)", "lines": [
+          { "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ", "latin": "Subḥāna rabbiyal-a'lā wa biḥamdih.", "translation": "Maha Suci Tuhanku yang Maha Tinggi dan segala puji bagi-Nya." }
+        ] }
+      ]
+    },
+    {
+      "id": "duduk",
+      "name": "Duduk di Antara Dua Sujud",
+      "arabic": "الجلوس بين السجدتين",
+      "explanation": ["Bangun dari sujud sambil membaca Allāhu akbar.", "Duduk iftirasy: perhatikan posisi kaki pada video.", "Kedua telapak tangan diletakkan di atas lutut."],
+      "groups": [
+        { "title": "Takbir", "lines": [
+          { "arabic": "اللّٰهُ أَكْبَرُ", "latin": "Allāhu akbar.", "translation": "Allah Maha Besar." }
+        ] },
+        { "title": "Bacaan", "lines": [
+          { "arabic": "رَبِّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاجْبُرْنِيْ وَارْفَعْنِيْ وَارْزُقْنِيْ", "latin": "Rabbigfir lī warḥamnī wajburnī warfa'nī warzuqnī,", "translation": "Ya Allah ampunilah aku, kasihanilah aku, perbaikilah keadaanku, tinggikanlah derajatku, berilah rezeki untukku," },
+          { "arabic": "وَاهْدِنِيْ وَعَافِنِيْ وَاعْفُ عَنِّيْ", "latin": "wahdinī wa 'āfinī wa'fu 'annī.", "translation": "berilah petunjuk untukku, sehatkanlah aku, dan maafkanlah aku." }
+        ] }
+      ]
+    },
+    {
+      "id": "sujud2",
+      "name": "Sujud Kedua",
+      "arabic": "السجدة الثانية",
+      "explanation": ["Sujud lagi sambil membaca Allāhu akbar, sama seperti sujud pertama."],
+      "defaultRepeat": 3,
+      "groups": [
+        { "title": "Takbir", "lines": [
+          { "arabic": "اللّٰهُ أَكْبَرُ", "latin": "Allāhu akbar.", "translation": "Allah Maha Besar." }
+        ] },
+        { "title": "Bacaan sujud (dibaca 3×)", "lines": [
+          { "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ", "latin": "Subḥāna rabbiyal-a'lā wa biḥamdih.", "translation": "Maha Suci Tuhanku yang Maha Tinggi dan segala puji bagi-Nya." }
+        ] }
+      ]
+    },
+    {
+      "id": "tahiyat-awal",
+      "name": "Tahiyat Awal",
+      "arabic": "التشهد الأول",
+      "explanation": ["Duduk tasyahud awal di rakaat kedua (bukan rakaat terakhir).", "Jari telunjuk kanan menunjuk, seperti pada video."],
+      "groups": [
+        { "lines": [
+          { "arabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوٰتُ الطَّيِّبَاتُ لِلّٰهِ", "latin": "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh.", "translation": "Segala penghormatan, keberkahan, shalawat dan kebaikan hanya bagi Allah." },
+          { "arabic": "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ", "latin": "As-salāmu 'alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh.", "translation": "Semoga salam sejahtera selalu tercurahkan kepadamu wahai Nabi, demikian pula rahmat Allah dan berkah-Nya." },
+          { "arabic": "السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِيْنَ", "latin": "As-salāmu 'alainā wa 'alā 'ibādillāhiṣ-ṣāliḥīn.", "translation": "Dan semoga salam sejahtera selalu tercurah kepada kami dan hamba-hamba Allah yang shalih." },
+          { "arabic": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ", "latin": "Asyhadu al lā ilāha illallāh, wa asyhadu anna Muḥammadar rasūlullāh.", "translation": "Aku bersaksi bahwa tiada ilah kecuali Allah dan aku bersaksi bahwa Muhammad adalah utusan Allah." },
+          { "arabic": "اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", "latin": "Allāhumma ṣalli 'alā Muḥammad wa 'alā āli Muḥammad.", "translation": "Ya Allah berilah shalawat kepada Muhammad dan kepada keluarga Muhammad." }
+        ] }
+      ]
+    },
+    {
+      "id": "tahiyat-akhir",
+      "name": "Tahiyat Akhir",
+      "arabic": "التشهد الأخير",
+      "explanation": ["Duduk tasyahud akhir pada rakaat terakhir: perhatikan posisi kaki pada video.", "Jari telunjuk kanan menunjuk, seperti pada video."],
+      "groups": [
+        { "lines": [
+          { "arabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوٰتُ الطَّيِّبَاتُ لِلّٰهِ", "latin": "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh.", "translation": "Segala penghormatan, keberkahan, shalawat dan kebaikan hanya bagi Allah." },
+          { "arabic": "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ", "latin": "As-salāmu 'alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh.", "translation": "Semoga salam sejahtera selalu tercurahkan kepadamu wahai Nabi, demikian pula rahmat Allah dan berkah-Nya." },
+          { "arabic": "السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِيْنَ", "latin": "As-salāmu 'alainā wa 'alā 'ibādillāhiṣ-ṣāliḥīn.", "translation": "Dan semoga salam sejahtera selalu tercurah kepada kami dan hamba-hamba Allah yang shalih." },
+          { "arabic": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ", "latin": "Asyhadu al lā ilāha illallāh,", "translation": "Aku bersaksi bahwa tiada ilah kecuali Allah" },
+          { "arabic": "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ", "latin": "wa asyhadu anna Muḥammadar rasūlullāh.", "translation": "dan aku bersaksi bahwa Muhammad adalah utusan Allah." },
+          { "arabic": "اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", "latin": "Allāhumma ṣalli 'alā Muḥammad wa 'alā āli Muḥammad,", "translation": "Ya Allah berilah shalawat kepada Muhammad dan kepada keluarga Muhammad," },
+          { "arabic": "كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيْمَ وَعَلَى آلِ إِبْرَاهِيْمَ", "latin": "kamā ṣallaita 'alā Ibrāhīma wa 'alā āli Ibrāhīm.", "translation": "seperti rahmat yang Engkau berikan kepada Nabi Ibrahim dan keluarganya." },
+          { "arabic": "وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", "latin": "Wa bārik 'alā Muḥammad wa 'alā āli Muḥammad,", "translation": "Dan limpahilah berkah atas Nabi Muhammad beserta para keluarganya," },
+          { "arabic": "كَمَا بَارَكْتَ عَلَى إِبْرَاهِيْمَ وَعَلَى آلِ إِبْرَاهِيْمَ", "latin": "kamā bārakta 'alā Ibrāhīma wa 'alā āli Ibrāhīm,", "translation": "seperti berkah yang Engkau berikan kepada Nabi Ibrahim dan keluarganya," },
+          { "arabic": "فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ", "latin": "fil-'ālamīna innaka ḥamīdum majīd.", "translation": "di dalam alam ini, sesungguhnya Engkau Maha Terpuji lagi Maha Agung." }
+        ] }
+      ]
+    },
+    {
+      "id": "doa-salam",
+      "name": "Doa Sebelum Salam",
+      "arabic": "الدعاء قبل السلام",
+      "explanation": ["Dibaca sesudah bacaan tasyahud akhir, sebelum salam."],
+      "groups": [
+        { "lines": [
+          { "arabic": "اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ", "latin": "Allāhumma innī a'ūżu bika min 'ażābi jahannam,", "translation": "Ya Allah, saya berlindung kepada-Mu dari siksa jahannam," },
+          { "arabic": "وَمِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ", "latin": "wa min 'ażābil-qabri wa min fitnatil-maḥyā wal-mamāt,", "translation": "dan siksa kubur, dan fitnah kehidupan dan kematian," },
+          { "arabic": "وَمِنْ شَرِّ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ", "latin": "wa min syarri fitnatil-masīḥid-dajjāl.", "translation": "serta keburukan fitnah dajjal." }
+        ] }
+      ]
+    },
+    {
+      "id": "salam",
+      "name": "Salam",
+      "arabic": "السلام",
+      "explanation": ["Mengucapkan salam sambil menoleh, seperti pada video."],
+      "groups": [
+        { "lines": [
+          { "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ", "latin": "As-salāmu 'alaikum wa raḥmatullāh.", "translation": "Semoga keselamatan dan kasih sayang Allah untuk kalian." }
+        ] }
+      ]
+    }
+  ]
+}

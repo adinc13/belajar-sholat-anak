@@ -14,6 +14,7 @@ export type Surah = {
 export type Mode =
   | { kind: 'full' } | { kind: 'opening' } | { kind: 'ayat'; n: number } | { kind: 'sambung' }
   | { kind: 'murajaah'; name: string } // several surahs in a row; name = 'Semua surat' or the level
+  | { kind: 'range'; start: number; end: number; label: string } // any stretch of the media, e.g. a movement clip
 /** pause = the "your turn" gap may follow this item (end of a step). surah = set in murajaah playlists. */
 export type QueueItem = Part & { label: string; pause: boolean; surah?: Surah }
 export type QueueOptions = {
@@ -27,7 +28,7 @@ export type QueueOptions = {
 export function buildQueue(s: Surah, mode: Mode, repeat: number, opts: QueueOptions = {}): QueueItem[] {
   const ayah = (n: number): Omit<QueueItem, 'pause'> => {
     const a = s.ayat[n - 1]
-    return { start: a.start, end: a.end, label: `Ayat ${a.n}` }
+    return { start: a.start, end: a.end, label: `Baris ${a.n}` }
   }
   const upTo = (k: number) => Array.from({ length: k }, (_, i) => ayah(i + 1))
   const last = s.ayat[s.ayat.length - 1]
@@ -37,8 +38,9 @@ export function buildQueue(s: Surah, mode: Mode, repeat: number, opts: QueueOpti
   else if (mode.kind === 'full') steps = [[{ start: first.start, end: last.end, label: 'Semua' }]]
   else if (mode.kind === 'opening') steps = s.opening ? [[{ start: s.opening.start, end: s.opening.end, label: s.opening.label }]] : []
   else if (mode.kind === 'ayat') steps = [[ayah(mode.n)]]
+  else if (mode.kind === 'range') steps = [[{ start: mode.start, end: mode.end, label: mode.label }]]
   else if (opts.short) steps = s.ayat.map((a) => upTo(a.n))
-  else steps = s.ayat.map((a) => [{ start: s.ayat[0].start, end: a.end, label: a.n === 1 ? 'Ayat 1' : `Ayat 1–${a.n}` }])
+  else steps = s.ayat.map((a) => [{ start: s.ayat[0].start, end: a.end, label: a.n === 1 ? 'Baris 1' : `Baris 1–${a.n}` }])
   return steps.flatMap((block) =>
     Array.from({ length: repeat }, () => block.map((item, i) => ({ ...item, pause: i === block.length - 1 }))).flat(),
   )

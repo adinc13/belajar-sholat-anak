@@ -41,8 +41,10 @@ export function buildQueue(s: Surah, mode: Mode, repeat: number, opts: QueueOpti
   else if (mode.kind === 'range') steps = [[{ start: mode.start, end: mode.end, label: mode.label }]]
   else if (opts.short) steps = s.ayat.map((a) => upTo(a.n))
   else steps = s.ayat.map((a) => [{ start: s.ayat[0].start, end: a.end, label: a.n === 1 ? 'Baris 1' : `Baris 1–${a.n}` }])
+  // A movement clip is watched, not repeated by the child: no "your turn" gap after it.
+  const turnGap = mode.kind !== 'range'
   return steps.flatMap((block) =>
-    Array.from({ length: repeat }, () => block.map((item, i) => ({ ...item, pause: i === block.length - 1 }))).flat(),
+    Array.from({ length: repeat }, () => block.map((item, i) => ({ ...item, pause: turnGap && i === block.length - 1 }))).flat(),
   )
 }
 

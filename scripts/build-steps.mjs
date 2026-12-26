@@ -21,6 +21,12 @@ const steps = content.steps.map((step) => {
   if (all.length !== t.lines.length) problems.push(`${step.id}: ${all.length} baris teks, ${t.lines.length} waktu`)
   let i = 0
   for (const g of groups) g.lines = g.lines.map((l) => { const [start, end] = t.lines[i++] ?? [0, 0]; return { ...l, start, end } })
+  const flat = groups.flatMap((g) => g.lines)
+  flat.forEach((l, k) => {
+    if (!(l.start < l.end)) problems.push(`${step.id} baris ${k + 1}: mulai ≥ selesai`)
+    if (l.start < t.clip[0] || l.end > t.clip[1]) problems.push(`${step.id} baris ${k + 1}: di luar klip`)
+    if (k > 0 && l.start < flat[k - 1].end) problems.push(`${step.id} baris ${k + 1}: tumpang tindih / tidak urut`)
+  })
   const { fromSurah: _f, ...rest } = step
   return { ...rest, clip: { start: t.clip[0], end: t.clip[1] }, groups }
 })

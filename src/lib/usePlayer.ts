@@ -7,9 +7,9 @@ export type Status = 'stopped' | 'playing' | 'paused' | 'turn'
  * One media element for the whole app. Plays a queue of time ranges from the surah mp3,
  * optionally looping, with an optional silent "your turn" gap after each range.
  *
- * Phones: range ends are checked on every animation frame (precise, screen on) and on the
- * audio's own timeupdate/ended events (still fire when the screen is off), and the screen
- * is kept awake while playing so loops and "your turn" gaps keep going.
+ * Phones: range ends are checked on every animation frame and on the media's own
+ * timeupdate/ended events, and the screen is kept awake while playing. (A video pauses when
+ * the app goes to the background; onPause shows that as paused.)
  */
 export function usePlayer() {
   // One <video> for the whole app (named audio to keep the shared player code unchanged).
@@ -33,7 +33,7 @@ export function usePlayer() {
   // Short gaps between ayat (default) or the recording's own ~2 s silences. Remembered on this device.
   const [short, setShortState] = useState(() => {
     try {
-      return localStorage.getItem('hafalan:gap') !== 'asli'
+      return localStorage.getItem('sholat:gap') !== 'asli'
     } catch {
       return true
     }
@@ -125,7 +125,7 @@ export function usePlayer() {
     setStatus('playing')
     const begin = () => {
       if (gen !== rt.current.gen) return
-      audio.currentTime = q.start
+      if (Math.abs(audio.currentTime - q.start) > 0.3) audio.currentTime = q.start // avoid a second seek (flash/re-fetch on video)
       audio.muted = false
       rt.current.raf = requestAnimationFrame(frame)
     }
@@ -232,7 +232,7 @@ export function usePlayer() {
   function setShort(v: boolean) {
     setShortState(v)
     try {
-      localStorage.setItem('hafalan:gap', v ? 'pendek' : 'asli')
+      localStorage.setItem('sholat:gap', v ? 'pendek' : 'asli')
     } catch {
       // storage blocked: the choice lasts until the app is closed
     }

@@ -24,8 +24,10 @@ export function StepDetail({ step, index, player, onBack }: Props) {
   useEffect(() => {
     panel.current?.appendChild(player.media)
     player.load(rec)
+    const ctrl = new AbortController()
     if (player.media.readyState >= 1 && !mine) player.media.currentTime = step.clip.start
-    else player.media.addEventListener('loadedmetadata', () => { if (!mine) player.media.currentTime = step.clip.start }, { once: true })
+    else player.media.addEventListener('loadedmetadata', () => { if (!mine) player.media.currentTime = step.clip.start }, { once: true, signal: ctrl.signal })
+    return () => ctrl.abort()
   }, [step.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   let current: number | null = null
@@ -85,6 +87,7 @@ export function StepDetail({ step, index, player, onBack }: Props) {
 
       <section className="panel">
         <h2 className="panel-title">Bacaan</h2>
+        {!step.single && (
         <div className="main-actions">
           <button className={`btn primary ${fullOn ? 'on' : ''}`} onClick={() => toggle(fullOn, () => player.play(rec, { kind: 'full' }, repeat, false))}>
             {fullOn ? <Square size={16} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
@@ -94,7 +97,8 @@ export function StepDetail({ step, index, player, onBack }: Props) {
             <Repeat size={18} /> Ulang terus
           </button>
         </div>
-        {rec.ayat.length > 1 && (
+        )}
+        {!step.single && rec.ayat.length > 1 && (
           <button className={`btn wide ${isOn('sambung') ? 'on' : ''}`} aria-pressed={isOn('sambung')} onClick={() => toggle(isOn('sambung'), () => player.play(rec, { kind: 'sambung' }, repeat, false))}>
             <Layers size={18} /> {isOn('sambung') ? 'Berhenti' : 'Sambung bertahap'}
             <span className="hint">1 → 1–2 → 1–3 …</span>

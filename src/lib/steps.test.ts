@@ -27,7 +27,7 @@ describe('toRecitation', () => {
 describe('clip range', () => {
   it('plays the movement clip as one range', () => {
     expect(buildQueue(toRecitation(step), { kind: 'range', start: 320, end: 362, label: 'Contoh gerakan' }, 1)).toEqual([
-      { start: 320, end: 362, label: 'Contoh gerakan', pause: true },
+      { start: 320, end: 362, label: 'Contoh gerakan', pause: false }, // no "your turn" gap after a movement clip
     ])
   })
 })

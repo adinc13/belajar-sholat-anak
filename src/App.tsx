@@ -14,10 +14,16 @@ export default function App() {
   const player = usePlayer()
   const [open, setOpen] = useState<number | null>(null)
 
+  // Leaving a step page stops the video: it is detached from the page and must not play unseen.
+  const close = () => {
+    player.stop()
+    setOpen(null)
+  }
+
   if (open !== null) return (
     <>
-      <StepDetail key={STEPS[open].id} step={STEPS[open]} index={open} player={player} onBack={() => setOpen(null)} />
-      <PlayerBar player={player} onHome={() => setOpen(null)} />
+      <StepDetail key={STEPS[open].id} step={STEPS[open]} index={open} player={player} onBack={close} />
+      <PlayerBar player={player} onHome={close} />
     </>
   )
 

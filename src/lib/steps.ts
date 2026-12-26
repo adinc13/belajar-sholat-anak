@@ -9,6 +9,8 @@ export type Step = {
   explanation: string[]
   clip: { start: number; end: number }
   defaultRepeat?: number
+  /** Lines are alternatives (the five niat), not one recitation: no "play all" or build-up. */
+  single?: boolean
   groups: Group[]
 }
 

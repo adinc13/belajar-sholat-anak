@@ -54,6 +54,7 @@
     ]
    }
   ],
+  "single": true,
   "clip": {
    "start": 0,
    "end": 106

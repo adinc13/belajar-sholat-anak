@@ -41,3 +41,9 @@ describe('steps.json', () => {
     expect(steps.find((s) => s.id === 'iftitah')!.groups.map((g) => g.title)).toEqual(['Versi 1', 'Versi 2'])
   })
 })
+
+describe('niat', () => {
+  it('is a list of alternatives, not one recitation (no "play all")', () => {
+    expect(steps.find((s) => s.id === 'niat')!.single).toBe(true)
+  })
+})

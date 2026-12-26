@@ -47,3 +47,13 @@ describe('niat', () => {
     expect(steps.find((s) => s.id === 'niat')!.single).toBe(true)
   })
 })
+
+describe('audit fixes', () => {
+  it('starts the first tahiyat line before the "At-" of At-taḥiyyātu', () => {
+    expect(steps.find((s) => s.id === 'tahiyat-awal')!.groups[0].lines[0].start).toBeLessThanOrEqual(583.8)
+    expect(steps.find((s) => s.id === 'tahiyat-akhir')!.groups[0].lines[0].start).toBeLessThanOrEqual(677.25)
+  })
+  it('uses one kind of apostrophe in the Latin', () => {
+    for (const s of steps) for (const l of lines(s)) expect(l.latin).not.toMatch(/[‘’]/)
+  })
+})

@@ -193,7 +193,7 @@
      },
      {
       "arabic": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ",
-      "latin": "Al-ḥamdu lillāhi rabbil-‘ālamīn(a).",
+      "latin": "Al-ḥamdu lillāhi rabbil-'ālamīn(a).",
       "translation": "Segala puji bagi Allah, Tuhan semesta alam",
       "start": 272.85,
       "end": 279.85
@@ -214,7 +214,7 @@
      },
      {
       "arabic": "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ",
-      "latin": "Iyyāka na‘budu wa iyyāka nasta‘īn(u),",
+      "latin": "Iyyāka na'budu wa iyyāka nasta'īn(u),",
       "translation": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan.",
       "start": 291.95,
       "end": 299.15
@@ -228,7 +228,7 @@
      },
      {
       "arabic": "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ࣖ",
-      "latin": "Ṣirāṭal-lażīna an‘amta ‘alaihim, gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn(a).",
+      "latin": "Ṣirāṭal-lażīna an'amta 'alaihim, gairil-magḍūbi 'alaihim wa laḍ-ḍāllīn(a).",
       "translation": "(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat.",
       "start": 305.65,
       "end": 321.35
@@ -377,7 +377,7 @@
   "arabic": "السجود",
   "explanation": [
    "Turun sujud sambil mengucap takbir.",
-   "Letakkan kening, hidung, kedua telapak tangan, dan kedua lutut di lantai. Jari-jari kaki menghadap kiblat.",
+   "Letakkan kening, hidung, kedua telapak tangan, kedua lutut, dan jari-jari kaki di lantai. Jari-jari kaki menghadap kiblat.",
    "Jangan lupa tuma'ninah, yaitu diam sejenak."
   ],
   "defaultRepeat": 3,
@@ -513,7 +513,7 @@
       "arabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوٰتُ الطَّيِّبَاتُ لِلّٰهِ",
       "latin": "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh.",
       "translation": "Segala penghormatan, keberkahan, shalawat dan kebaikan hanya bagi Allah.",
-      "start": 584.25,
+      "start": 583.75,
       "end": 593.65
      },
      {
@@ -568,7 +568,7 @@
       "arabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوٰتُ الطَّيِّبَاتُ لِلّٰهِ",
       "latin": "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh.",
       "translation": "Segala penghormatan, keberkahan, shalawat dan kebaikan hanya bagi Allah.",
-      "start": 677.75,
+      "start": 677.2,
       "end": 687.15
      },
      {

@@ -13,7 +13,7 @@ const steps = content.steps.map((step) => {
   if (!t) { problems.push(`${step.id}: tidak ada waktu`); return null }
   const groups = step.groups.map((g) => {
     const lines = g.fromSurah
-      ? kemenag.find((s) => s.number === g.fromSurah).ayat.map((a) => ({ arabic: a.text, latin: a.latin, translation: a.translation }))
+      ? kemenag.find((s) => s.number === g.fromSurah).ayat.map((a) => ({ arabic: a.text, latin: a.latin.replace(/[‘’]/g, "'"), translation: a.translation }))
       : g.lines
     return { ...(g.title ? { title: g.title } : {}), lines }
   })

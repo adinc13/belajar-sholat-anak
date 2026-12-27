@@ -163,8 +163,7 @@ export function usePlayer() {
     if (!audio.src.endsWith(file)) {
       audio.src = `${import.meta.env.BASE_URL}${file}`
       audio.preload = 'auto'
-      audio.preservesPitch = true
-      audio.playbackRate = rate
+      audio.preservesPitch = true // a new file starts at defaultPlaybackRate (set by setRate)
     }
   }
 
@@ -183,7 +182,6 @@ export function usePlayer() {
 
   /** Play a ready-made queue once (pendamping sholat), starting from a tap. The media must be loaded. */
   function playQueue(queue: QueueItem[], name: string) {
-    audio.playbackRate = rate
     setMode({ kind: 'murajaah', name })
     rt.current.queue = queue
     rt.current.index = 0
@@ -246,6 +244,7 @@ export function usePlayer() {
   }
   function setRate(v: number) {
     audio.playbackRate = v
+    audio.defaultPlaybackRate = v // kept when the queue switches file (An-Nas)
     setRateState(v)
   }
 

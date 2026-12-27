@@ -20,6 +20,8 @@ export type CompanionOptions = {
   itidal: 'pendek' | 'panjang'
   /** Seconds of silence between movements, to change position. */
   gap: number
+  /** Reading speed (1 = as recorded). */
+  rate: number
   /** Short surah of rakaat 1 and rakaat 2. */
   surat: [Surat, Surat]
 }
@@ -43,6 +45,7 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
   const group = (id: string, title: string) => step(id).groups.find((g) => g.title === title)!.lines
   const all = (id: string) => step(id).groups.flatMap((g) => g.lines)
   const takbir = all('takbir')[0]
+  const takbirDuduk = all('duduk')[0] // rising from sujud to sit
   const total = prayer.rakaat
   const items: CompanionItem[] = []
   let rakaat = 1
@@ -65,7 +68,7 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
       add('niat', 'Niat', [all('niat').find((l) => l.label === prayer.name)!])
       add('takbir', step('takbir').name, [takbir])
       if (o.withIftitah) add('iftitah', step('iftitah').name, group('iftitah', o.iftitah))
-      add('fatihah', "Ta'awudz", group('fatihah', "Ta'awudz"), false)
+      // Ta'awudz (sunnah) is left out of the pendamping, as the parent asked.
     } else {
       add('berdiri', `Berdiri ke rakaat ${rakaat}`, [takbir])
     }
@@ -79,10 +82,10 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
     withTasbih('sujud')
     add('duduk', step('duduk').name, all('duduk'))
     withTasbih('sujud2')
-    if (rakaat === 2 && total > 2) add('tahiyat-awal', step('tahiyat-awal').name, all('tahiyat-awal'))
+    if (rakaat === 2 && total > 2) add('tahiyat-awal', step('tahiyat-awal').name, [takbirDuduk, ...all('tahiyat-awal')])
   }
   rakaat = total
-  add('tahiyat-akhir', step('tahiyat-akhir').name, all('tahiyat-akhir'))
+  add('tahiyat-akhir', step('tahiyat-akhir').name, [takbirDuduk, ...all('tahiyat-akhir')])
   // Doa sebelum salam (sunnah) is left out of the pendamping, as the parent asked.
   // Salam to the right, then (no gap) to the left: the video shows the head turning each way.
   const [kanan, kiri] = all('salam')

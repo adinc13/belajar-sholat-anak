@@ -6,11 +6,12 @@ import type { Player } from './lib/usePlayer'
 
 type Props = { steps: Step[]; player: Player; onBack: () => void }
 const GAPS = [2, 3, 5]
+const RATES = [1, 1.25, 1.5]
 
 /** Pendamping sholat: the child prays along; the whole prayer plays by itself, movement by movement. */
 export function Companion({ steps, player, onBack }: Props) {
   const [prayer, setPrayer] = useState<Prayer>(PRAYERS[0])
-  const [o, setO] = useState<CompanionOptions>({ withIftitah: true, iftitah: 'Versi 1', itidal: 'pendek', gap: 3, surat: ['Al-Ikhlas', 'An-Nas'] })
+  const [o, setO] = useState<CompanionOptions>({ withIftitah: true, iftitah: 'Versi 1', itidal: 'pendek', gap: 3, rate: 1.25, surat: ['Al-Ikhlas', 'An-Nas'] })
   const [items, setItems] = useState<CompanionItem[] | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   const lastIndex = useRef(-1)
@@ -31,6 +32,7 @@ export function Companion({ steps, player, onBack }: Props) {
     const list = buildCompanion(steps, prayer, o)
     lastIndex.current = -1
     setItems(list)
+    player.setRate(o.rate)
     player.playQueue(list, `Sholat ${prayer.name}`)
     window.scrollTo(0, 0)
   }
@@ -114,6 +116,7 @@ export function Companion({ steps, player, onBack }: Props) {
           <Choice label="Surat rakaat 1" value={o.surat[0]} options={[...SURAT]} onChange={(v) => setO({ ...o, surat: [v, o.surat[1]] })} />
           <Choice label="Surat rakaat 2" value={o.surat[1]} options={[...SURAT]} onChange={(v) => setO({ ...o, surat: [o.surat[0], v] })} />
           <Choice label="Bacaan i'tidal" value={o.itidal} options={['pendek', 'panjang']} onChange={(v) => setO({ ...o, itidal: v })} />
+          <Choice label="Kecepatan bacaan" value={o.rate} options={RATES} format={(r) => `${r}×`} onChange={(v) => setO({ ...o, rate: v })} />
           <Choice label="Jeda pindah gerakan" value={o.gap} options={GAPS} format={(g) => `${g} dtk`} onChange={(v) => setO({ ...o, gap: v })} />
           <button className="btn primary wide" onClick={start}><Play size={18} fill="currentColor" /> Mulai sholat {prayer.name}</button>
         </section>

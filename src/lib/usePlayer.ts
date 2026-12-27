@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { buildPlaylist, buildQueue, type Mode, type QueueItem, type Surah } from './queue'
+import { buildQueue, type Mode, type QueueItem, type Surah } from './queue'
 
 export type Status = 'stopped' | 'playing' | 'paused' | 'turn'
 
@@ -90,7 +90,13 @@ export function usePlayer() {
     stopLoop()
     audio.pause()
     const q = rt.current.queue[rt.current.index]
-    if (rt.current.turn && q?.pause) {
+    const last = rt.current.index === rt.current.queue.length - 1 && !rt.current.loop
+    if (q?.gap && !last) {
+      // Pendamping sholat: a fixed pause after a movement, to change position.
+      setStatus('turn')
+      const gen = rt.current.gen
+      rt.current.timer = window.setTimeout(() => gen === rt.current.gen && next(), q.gap * 1000)
+    } else if (rt.current.turn && q?.pause) {
       // Silence about as long as the part, so the child can repeat it.
       setStatus('turn')
       const gen = rt.current.gen
@@ -172,16 +178,14 @@ export function usePlayer() {
     start(true)
   }
 
-  /** Murajaah: play several surahs in order, starting from a tap. */
-  function playAll(list: Surah[], name: string, loopIt: boolean) {
-    load(list[0])
+  /** Play a ready-made queue once (pendamping sholat), starting from a tap. The media must be loaded. */
+  function playQueue(queue: QueueItem[], name: string) {
     audio.playbackRate = rate
     setMode({ kind: 'murajaah', name })
-    rt.current.short = short
-    rt.current.queue = buildPlaylist(list, short)
+    rt.current.queue = queue
     rt.current.index = 0
     rt.current.startedAt = Date.now()
-    setLoop(loopIt)
+    setLoop(false)
     start(true)
   }
 
@@ -277,7 +281,7 @@ export function usePlayer() {
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { media: audio, surah, mode, item, status, time, loop, rate, turn, short, load, play, playAll, pause, resume, stop, justStarted, setLoop, setRate, setTurn, setShort }
+  return { media: audio, surah, mode, item, status, time, loop, rate, turn, short, load, play, playQueue, pause, resume, stop, justStarted, setLoop, setRate, setTurn, setShort }
 }
 
 export type Player = ReturnType<typeof usePlayer>

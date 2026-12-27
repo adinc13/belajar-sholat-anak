@@ -167,3 +167,22 @@
 .note { margin: 8px 0 0; padding: 6px 10px; border-radius: 10px; background: var(--gold-soft); font-size: 13px; color: #8A6A22; }
 /* step names in Arabic are long: shown on the step page only */
 .surah-row .arabic-name { display: none; }
+
+/* ---------- pendamping sholat ---------- */
+.companion-entry { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 18px; padding: 14px 16px; border-radius: var(--radius); background: var(--green); color: #fff; text-align: left; }
+.companion-entry b { display: block; font-size: 17px; }
+.companion-entry small { font-size: 13px; opacity: 0.85; }
+.companion-entry svg { flex: none; }
+.rakaat { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-size: 18px; font-weight: 800; color: var(--green-dark); }
+.rakaat .dots { display: flex; gap: 6px; }
+.rakaat .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.rakaat .dots i.on { background: var(--green); }
+.now-step h2 { margin: 0; font-size: 20px; color: var(--green-dark); }
+.now-step .moving { margin: 8px 0; font-size: 18px; text-align: center; color: var(--muted); }
+.now-step .moving b { display: block; margin-top: 4px; font-size: 22px; color: var(--green-dark); }
+.panel-title, .done h2 { margin: 0; font-size: 17px; }
+.prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.companion .main-actions { margin-top: 12px; }
+/* the companion's video only gives the sound */
+.sound-only { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.pose { display: block; width: 100%; height: 300px; object-fit: contain; margin-bottom: 12px; border-radius: var(--radius); background: #FBED80; }

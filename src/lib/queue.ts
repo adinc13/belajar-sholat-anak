@@ -16,7 +16,8 @@ export type Mode =
   | { kind: 'murajaah'; name: string } // several surahs in a row; name = 'Semua surat' or the level
   | { kind: 'range'; start: number; end: number; label: string } // any stretch of the media, e.g. a movement clip
 /** pause = the "your turn" gap may follow this item (end of a step). surah = set in murajaah playlists. */
-export type QueueItem = Part & { label: string; pause: boolean; surah?: Surah }
+/** gap = seconds of silence after this item (pendamping sholat: time to change position). */
+export type QueueItem = Part & { label: string; pause: boolean; surah?: Surah; gap?: number }
 export type QueueOptions = {
   /** Play "all" ayah by ayah (needed for "repeat each ayah" and "your turn"). */
   byAyah?: boolean
@@ -46,11 +47,6 @@ export function buildQueue(s: Surah, mode: Mode, repeat: number, opts: QueueOpti
   return steps.flatMap((block) =>
     Array.from({ length: repeat }, () => block.map((item, i) => ({ ...item, pause: turnGap && i === block.length - 1 }))).flat(),
   )
-}
-
-/** Murajaah: several surahs one after another (the whole surah, or ayah by ayah for short gaps). */
-export function buildPlaylist(surahs: Surah[], short: boolean): QueueItem[] {
-  return surahs.flatMap((s) => buildQueue(s, { kind: 'full' }, 1, { short }).map((item) => ({ ...item, surah: s })))
 }
 
 /** Which part is heard at time t: 0 = opening, n = ayah n (the pause after a part still counts), null = before. */

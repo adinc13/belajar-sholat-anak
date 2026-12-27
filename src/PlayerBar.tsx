@@ -16,7 +16,7 @@ export function PlayerBar({ player, onHome }: { player: Player; onHome?: () => v
         {active ? (
           <>
             <b>{surah.latin}</b>
-            <span className={status === 'turn' ? 'turn' : ''}>{status === 'turn' ? 'Giliranmu — tirukan' : item?.label}</span>
+            <span className={status === 'turn' ? 'turn' : ''}>{status === 'turn' ? (item?.gap ? 'Pindah gerakan…' : 'Giliranmu — tirukan') : item?.label}</span>
           </>
         ) : (
           <span className="muted">Belum ada yang diputar</span>

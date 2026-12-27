@@ -10,7 +10,7 @@ const GAPS = [2, 3, 5]
 /** Pendamping sholat: the child prays along; the whole prayer plays by itself, movement by movement. */
 export function Companion({ steps, player, onBack }: Props) {
   const [prayer, setPrayer] = useState<Prayer>(PRAYERS[0])
-  const [o, setO] = useState<CompanionOptions>({ iftitah: 'Versi 1', itidal: 'pendek', gap: 3 })
+  const [o, setO] = useState<CompanionOptions>({ withIftitah: true, iftitah: 'Versi 1', itidal: 'pendek', gap: 3 })
   const [items, setItems] = useState<CompanionItem[] | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   const lastIndex = useRef(-1)
@@ -106,7 +106,11 @@ export function Companion({ steps, player, onBack }: Props) {
               </button>
             ))}
           </div>
-          <Choice label="Doa iftitah" value={o.iftitah} options={['Versi 1', 'Versi 2']} onChange={(v) => setO({ ...o, iftitah: v })} />
+          <button className="switch-row" role="switch" aria-checked={o.withIftitah} onClick={() => setO({ ...o, withIftitah: !o.withIftitah })}>
+            <span className="switch-text">Doa iftitah<small>{o.withIftitah ? 'Dibaca sesudah takbiratul ihram' : 'Tidak dibaca (sunnah)'}</small></span>
+            <span className={`switch ${o.withIftitah ? 'on' : ''}`} />
+          </button>
+          {o.withIftitah && <Choice label="Versi iftitah" value={o.iftitah} options={['Versi 1', 'Versi 2']} onChange={(v) => setO({ ...o, iftitah: v })} />}
           <Choice label="Bacaan i'tidal" value={o.itidal} options={['pendek', 'panjang']} onChange={(v) => setO({ ...o, itidal: v })} />
           <Choice label="Jeda pindah gerakan" value={o.gap} options={GAPS} format={(g) => `${g} dtk`} onChange={(v) => setO({ ...o, gap: v })} />
           <button className="btn primary wide" onClick={start}><Play size={18} fill="currentColor" /> Mulai sholat {prayer.name}</button>

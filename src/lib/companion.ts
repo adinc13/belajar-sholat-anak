@@ -8,6 +8,7 @@ export const PRAYERS: Prayer[] = [
 ]
 
 export type CompanionOptions = {
+  withIftitah: boolean
   iftitah: 'Versi 1' | 'Versi 2'
   itidal: 'pendek' | 'panjang'
   /** Seconds of silence between movements, to change position. */
@@ -54,7 +55,7 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
     if (rakaat === 1) {
       add('niat', 'Niat', [all('niat').find((l) => l.label === prayer.name)!])
       add('takbir', step('takbir').name, [takbir])
-      add('iftitah', step('iftitah').name, group('iftitah', o.iftitah))
+      if (o.withIftitah) add('iftitah', step('iftitah').name, group('iftitah', o.iftitah))
       add('fatihah', "Ta'awudz", group('fatihah', "Ta'awudz"), false)
     } else {
       add('berdiri', `Berdiri ke rakaat ${rakaat}`, [takbir])

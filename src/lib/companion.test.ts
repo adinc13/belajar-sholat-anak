@@ -4,7 +4,7 @@ import { buildCompanion, PRAYERS, type CompanionOptions } from './companion'
 import type { Step } from './steps'
 
 const steps = built as Step[]
-const opts: CompanionOptions = { iftitah: 'Versi 1', itidal: 'pendek', gap: 3 }
+const opts: CompanionOptions = { withIftitah: true, iftitah: 'Versi 1', itidal: 'pendek', gap: 3 }
 const plan = (name: string, o: Partial<CompanionOptions> = {}) =>
   buildCompanion(steps, PRAYERS.find((p) => p.name === name)!, { ...opts, ...o })
 const titles = (items: ReturnType<typeof plan>) => items.map((i) => i.title)
@@ -62,6 +62,11 @@ describe('buildCompanion', () => {
       expect(lines[0]).toBe('Allāhu a')
       expect(new Set(lines.slice(1)).size).toBe(1)
     }
+  })
+
+  it('skips the doa iftitah when it is switched off', () => {
+    const r1 = flow(plan('Subuh', { withIftitah: false }).filter((i) => i.rakaat === 1))
+    expect(r1.slice(0, 4)).toEqual(['Niat', 'Takbiratul Ihram', "Ta'awudz", 'Al-Fatihah'])
   })
 
   it('follows the iftitah and i\'tidal choices', () => {

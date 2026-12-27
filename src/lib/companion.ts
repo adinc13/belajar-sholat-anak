@@ -1,5 +1,6 @@
 import type { QueueItem } from './queue'
-import type { Line, Step } from './steps'
+import nas from '../data/an-nas.json'
+import { VIDEO, type Line, type Step } from './steps'
 
 export type Prayer = { name: string; rakaat: number }
 export const PRAYERS: Prayer[] = [
@@ -7,12 +8,20 @@ export const PRAYERS: Prayer[] = [
   { name: 'Maghrib', rakaat: 3 }, { name: 'Isya', rakaat: 4 },
 ]
 
+export const SURAT = ['Al-Ikhlas', 'An-Nas'] as const
+export type Surat = (typeof SURAT)[number]
+
+/** An-Nas comes from the Hafalan app's recording (the video recites Al-Ikhlas only). */
+const AN_NAS: Line[] = nas.ayat.map((a) => ({ arabic: a.text, latin: a.latin.replace(/[‘’]/g, "'"), translation: a.translation, start: a.start, end: a.end }))
+
 export type CompanionOptions = {
   withIftitah: boolean
   iftitah: 'Versi 1' | 'Versi 2'
   itidal: 'pendek' | 'panjang'
   /** Seconds of silence between movements, to change position. */
   gap: number
+  /** Short surah of rakaat 1 and rakaat 2. */
+  surat: [Surat, Surat]
 }
 
 /** One recitation line of the companion, with where we are in the prayer. image = public/gerakan/<image>.jpg */
@@ -22,7 +31,7 @@ export type CompanionItem = QueueItem & { title: string; rakaat: number; total: 
 const IMAGE: Record<string, string> = {
   niat: 'berdiri', takbir: 'takbir', iftitah: 'sedekap', fatihah: 'sedekap', surat: 'sedekap', rukuk: 'rukuk', itidal: 'itidal',
   sujud: 'sujud', duduk: 'duduk', sujud2: 'sujud', 'tahiyat-awal': 'tahiyat-awal', 'tahiyat-akhir': 'tahiyat-akhir',
-  'doa-salam': 'tahiyat-akhir', salam: 'salam', berdiri: 'berdiri',
+  'salam-kanan': 'salam-kanan', 'salam-kiri': 'salam-kiri', berdiri: 'berdiri',
 }
 
 /**
@@ -39,9 +48,9 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
   let rakaat = 1
 
   /** One movement: its lines in order, then the gap. */
-  const add = (id: string, title: string, lines: Line[], gapAfter = true) => {
+  const add = (id: string, title: string, lines: Line[], gapAfter = true, audio = VIDEO) => {
     lines.forEach((line, k) => items.push({
-      start: line.start, end: line.end, label: title, pause: false, title, rakaat, total, line, image: IMAGE[id],
+      start: line.start, end: line.end, label: title, pause: false, title, rakaat, total, line, image: IMAGE[id], audio,
       ...(gapAfter && k === lines.length - 1 ? { gap: o.gap } : {}),
     }))
   }
@@ -61,7 +70,9 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
       add('berdiri', `Berdiri ke rakaat ${rakaat}`, [takbir])
     }
     add('fatihah', 'Al-Fatihah', group('fatihah', 'Al-Fatihah'))
-    if (rakaat <= 2) add('surat', step('surat').name, all('surat'))
+    const surat = o.surat[rakaat - 1]
+    if (surat === 'Al-Ikhlas') add('surat', surat, all('surat'))
+    if (surat === 'An-Nas') add('surat', surat, AN_NAS, true, nas.audio)
     withTasbih('rukuk')
     const [samia, short, long] = all('itidal')
     add('itidal', step('itidal').name, [samia, o.itidal === 'pendek' ? short : long])
@@ -72,8 +83,11 @@ export function buildCompanion(steps: Step[], prayer: Prayer, o: CompanionOption
   }
   rakaat = total
   add('tahiyat-akhir', step('tahiyat-akhir').name, all('tahiyat-akhir'))
-  add('doa-salam', step('doa-salam').name, all('doa-salam'))
-  add('salam', step('salam').name, all('salam'))
+  // Doa sebelum salam (sunnah) is left out of the pendamping, as the parent asked.
+  // Salam to the right, then (no gap) to the left: the video shows the head turning each way.
+  const [kanan, kiri] = all('salam')
+  add('salam-kanan', step('salam').name, [kanan], false)
+  add('salam-kiri', step('salam').name, [kiri])
   delete items[items.length - 1].gap
   return items
 }

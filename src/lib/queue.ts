@@ -16,8 +16,9 @@ export type Mode =
   | { kind: 'murajaah'; name: string } // several surahs in a row; name = 'Semua surat' or the level
   | { kind: 'range'; start: number; end: number; label: string } // any stretch of the media, e.g. a movement clip
 /** pause = the "your turn" gap may follow this item (end of a step). surah = set in murajaah playlists. */
-/** gap = seconds of silence after this item (pendamping sholat: time to change position). */
-export type QueueItem = Part & { label: string; pause: boolean; surah?: Surah; gap?: number }
+/** gap = seconds of silence after this item (pendamping sholat: time to change position).
+ *  audio = media file of this item when a queue mixes files (pendamping: video + An-Nas mp3). */
+export type QueueItem = Part & { label: string; pause: boolean; surah?: Surah; gap?: number; audio?: string }
 export type QueueOptions = {
   /** Play "all" ayah by ayah (needed for "repeat each ayah" and "your turn"). */
   byAyah?: boolean

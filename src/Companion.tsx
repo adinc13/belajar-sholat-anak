@@ -1,6 +1,6 @@
 import { ArrowLeft, Pause, Play, RotateCcw, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { buildCompanion, PRAYERS, type CompanionItem, type CompanionOptions, type Prayer } from './lib/companion'
+import { buildCompanion, PRAYERS, SURAT, type CompanionItem, type CompanionOptions, type Prayer } from './lib/companion'
 import { toRecitation, type Step } from './lib/steps'
 import type { Player } from './lib/usePlayer'
 
@@ -10,7 +10,7 @@ const GAPS = [2, 3, 5]
 /** Pendamping sholat: the child prays along; the whole prayer plays by itself, movement by movement. */
 export function Companion({ steps, player, onBack }: Props) {
   const [prayer, setPrayer] = useState<Prayer>(PRAYERS[0])
-  const [o, setO] = useState<CompanionOptions>({ withIftitah: true, iftitah: 'Versi 1', itidal: 'pendek', gap: 3 })
+  const [o, setO] = useState<CompanionOptions>({ withIftitah: true, iftitah: 'Versi 1', itidal: 'pendek', gap: 3, surat: ['Al-Ikhlas', 'An-Nas'] })
   const [items, setItems] = useState<CompanionItem[] | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   const lastIndex = useRef(-1)
@@ -111,6 +111,8 @@ export function Companion({ steps, player, onBack }: Props) {
             <span className={`switch ${o.withIftitah ? 'on' : ''}`} />
           </button>
           {o.withIftitah && <Choice label="Versi iftitah" value={o.iftitah} options={['Versi 1', 'Versi 2']} onChange={(v) => setO({ ...o, iftitah: v })} />}
+          <Choice label="Surat rakaat 1" value={o.surat[0]} options={[...SURAT]} onChange={(v) => setO({ ...o, surat: [v, o.surat[1]] })} />
+          <Choice label="Surat rakaat 2" value={o.surat[1]} options={[...SURAT]} onChange={(v) => setO({ ...o, surat: [o.surat[0], v] })} />
           <Choice label="Bacaan i'tidal" value={o.itidal} options={['pendek', 'panjang']} onChange={(v) => setO({ ...o, itidal: v })} />
           <Choice label="Jeda pindah gerakan" value={o.gap} options={GAPS} format={(g) => `${g} dtk`} onChange={(v) => setO({ ...o, gap: v })} />
           <button className="btn primary wide" onClick={start}><Play size={18} fill="currentColor" /> Mulai sholat {prayer.name}</button>

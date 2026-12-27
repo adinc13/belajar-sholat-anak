@@ -123,8 +123,9 @@ export function usePlayer() {
     const gen = ++rt.current.gen
     rt.current.finished = false
     stopLoop()
-    // Murajaah: the next item may belong to another surah — switch the mp3 first.
-    if (q.surah && !audio.src.endsWith(q.surah.audio)) load(q.surah)
+    // The next item may be in another file (another surah, or An-Nas in the pendamping) — switch first.
+    const file = q.surah?.audio ?? q.audio
+    if (file && !audio.src.endsWith(file)) loadFile(file)
     if (q.surah) setSurah(q.surah)
     setItem(q)
     setTime(q.start)
@@ -156,9 +157,11 @@ export function usePlayer() {
 
   /** Load a surah's mp3 ahead of time (when its page opens) so the first tap starts at once. */
   function load(s: Surah) {
-    const src = `${import.meta.env.BASE_URL}${s.audio}`
-    if (!audio.src.endsWith(s.audio)) {
-      audio.src = src
+    loadFile(s.audio)
+  }
+  function loadFile(file: string) {
+    if (!audio.src.endsWith(file)) {
+      audio.src = `${import.meta.env.BASE_URL}${file}`
       audio.preload = 'auto'
       audio.preservesPitch = true
       audio.playbackRate = rate
